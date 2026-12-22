@@ -1,0 +1,344 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #faf8f5;
+  --bg-subtle: #f3efe9;
+  --surface: #ffffff;
+  --surface-elevated: #fffdf9;
+  --border: #e6dfd5;
+  --border-strong: #d5cbbd;
+  --ink: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #718096;
+
+  --accent: #6254d8;
+  --accent-hover: #5244c5;
+  --accent-soft: #efedfc;
+  --accent-ink: #4335b4;
+
+  --coral: #e46256;
+  --coral-hover: #d15044;
+  --coral-soft: #fdece9;
+  --coral-ink: #b93c31;
+
+  --sage: #1d836b;
+  --sage-soft: #e6f4f0;
+  --amber: #c27803;
+  --amber-soft: #fdf3dc;
+  --midnight: #16233d;
+  --midnight-soft: #e9eef6;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 4px 14px -4px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 24px 60px -20px rgba(15, 23, 42, 0.18);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.dark {
+  --bg: #0c1424;
+  --bg-subtle: #111b30;
+  --surface: #152138;
+  --surface-elevated: #1a2944;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --ink: #f2efe9;
+  --ink-secondary: #b4c0d3;
+  --ink-muted: #7f91ac;
+
+  --accent: #8b82f2;
+  --accent-hover: #9f97f6;
+  --accent-soft: rgba(139, 130, 242, 0.15);
+  --accent-ink: #c6c2fb;
+
+  --coral: #f07b70;
+  --coral-hover: #f59289;
+  --coral-soft: rgba(240, 123, 112, 0.16);
+  --coral-ink: #fbb5ae;
+
+  --sage: #48b89b;
+  --sage-soft: rgba(72, 184, 155, 0.14);
+  --amber: #f0b24b;
+  --amber-soft: rgba(240, 178, 75, 0.15);
+  --midnight: #d8e2f0;
+  --midnight-soft: rgba(216, 226, 240, 0.1);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 28px 70px -20px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Subtle paper grain warmth in light mode */
+body:not(.dark) {
+  background-image: radial-gradient(circle at 15% 0%, rgba(98, 84, 216, 0.035), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(228, 98, 86, 0.03), transparent 32%);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-math {
+  font-family: var(--font-mono);
+}
+
+/* Reusable semantic surface helpers */
+.mv-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.mv-card-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.mv-panel {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.mv-input {
+  width: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.925rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mv-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.mv-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* KaTeX typography polish */
+.math-display-block {
+  display: block;
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.katex {
+  font-size: 1.04em;
+}
+
+/* Tiptap Notebook Editor Styling */
+.mv-editor .ProseMirror {
+  min-height: 400px;
+  outline: none;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.mv-editor .ProseMirror p.is-editor-empty:first-child::before {
+  color: var(--ink-muted);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.mv-editor .ProseMirror h1 {
+  font-family: var(--font-sans);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 1.2rem 0 0.5rem;
+}
+
+.mv-editor .ProseMirror h2 {
+  font-family: var(--font-sans);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 1.1rem 0 0.4rem;
+}
+
+.mv-editor .ProseMirror h3 {
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin: 0.9rem 0 0.35rem;
+}
+
+.mv-editor .ProseMirror ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin: 0.5rem 0;
+}
+
+.mv-editor .ProseMirror ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+  margin: 0.5rem 0;
+}
+
+.mv-editor .ProseMirror blockquote {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 0.65rem 1rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 0.85rem 0;
+  font-style: italic;
+}
+
+.mv-editor .ProseMirror mark {
+  background: var(--amber-soft);
+  color: var(--ink);
+  padding: 0.08rem 0.28rem;
+  border-radius: 4px;
+}
+
+.mv-editor .ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.9rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.mv-editor .ProseMirror th,
+.mv-editor .ProseMirror td {
+  border: 1px solid var(--border-strong);
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+}
+
+.mv-editor .ProseMirror th {
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+
+.mv-editor .ProseMirror img {
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  margin: 0.75rem 0;
+  border: 1px solid var(--border);
+}
+
+.mv-editor .ProseMirror code {
+  font-family: var(--font-mono);
+  background: var(--bg-subtle);
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  font-size: 0.88em;
+}
+
+.mv-math-node {
+  display: inline-block;
+  padding: 0.12rem 0.4rem;
+  margin: 0 0.1rem;
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: border-color 0.15s ease;
+}
+
+.mv-math-node:hover {
+  border-color: var(--accent);
+}
+
+.mv-math-node-display {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.8rem 1rem;
+  margin: 0.75rem 0;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.mv-math-node-display:hover {
+  border-color: var(--accent);
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Print / PDF export rules for Digital Notebook */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .mv-print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}
